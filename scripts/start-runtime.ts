@@ -30,16 +30,18 @@ if (productPolicy.codingBenchmark) {
 } else {
   const { installOwnerDashboardThemeRuntime } = await import("../src/owner-dashboard-theme-runtime.ts");
   installOwnerDashboardThemeRuntime();
-  const { kernel, server } = await import("../src/main.ts");
+  const { kernel, server, stateDirectory } = await import("../src/main.ts");
   if (!server.listening) await once(server, "listening");
 
   const sourceRevision = process.env.RAILWAY_GIT_COMMIT_SHA ?? "";
   const deploymentId = process.env.RAILWAY_DEPLOYMENT_ID ?? "";
-  const stateDirectory = resolve(process.env.SARA_STATE_DIRECTORY ?? "./state");
 
   try {
-    const { readProductionStateFingerprint } = await import("../src/production-state-fingerprint.ts");
-    const state = await readProductionStateFingerprint(stateDirectory);
+    const { readBootedStateFingerprint } = await import("../src/production-state-fingerprint.ts");
+    const state = await readBootedStateFingerprint(stateDirectory, {
+      version: kernel.constitution.version,
+      digest: kernel.constitutionDigest,
+    });
     const volumeMount = process.env.RAILWAY_VOLUME_MOUNT_PATH;
     const persistentVolumeMountMatches = typeof volumeMount === "string" &&
       volumeMount.length > 0 && pathContains(volumeMount, stateDirectory);

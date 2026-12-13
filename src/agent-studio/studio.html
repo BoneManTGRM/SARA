@@ -1,0 +1,43 @@
+<div id="studio">
+  <header class="st-head">
+    <div class="st-wrap st-bar">
+      <a class="st-brand" href="#studio" aria-label="SARA agent studio">
+        <svg width="36" height="36" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+          <path fill="#6ef6c6" d="M17 29v-9h-5v-2H8v-3H5v-4H3V5h7v2h5v3h3v4h2v-4h3V7h5V5h6v7h-2v4h-3v3h-5v2h-3v8h-4Z"/>
+          <path fill="#278f83" d="M8 9h4v3h3v3h-3v-2H8zm15 7v-3h3v-3h4v3h-3v3z"/>
+          <path fill="#b3ffe8" d="M3 5h7v2H5v4H3zm25 0h6v2h-6z"/>
+          <path fill="#55dfb1" d="M10 29h6v-3h6v3h5v3H10z"/>
+        </svg>SARA
+      </a>
+      <nav aria-label="Agent studio">
+        <a href="#studio" id="st-home"><i data-icon="deck"></i>Studio</a>
+        <a href="#report" id="st-reports"><i data-icon="report"></i>Report</a>
+        <a href="#second-brain" id="st-work"><i data-icon="stack"></i>Workspace</a>
+      </nav>
+      <button type="button" class="st-access" id="st-login"><i data-icon="lock"></i><span>Owner access</span></button>
+    </div>
+  </header>
+  <div class="st-wrap" id="st-room">
+    <div class="st-intro">
+      <div>
+        <div class="st-title"><h1 id="st-title">Agent studio</h1><span id="st-mode">Locked</span></div>
+        <p id="st-revision">Connect to view your team’s latest review.</p>
+      </div>
+      <div id="st-stats" hidden></div>
+      <button id="st-open" class="st-primary"><span>Unlock studio</span><i data-icon="arrow"></i></button>
+    </div>
+    <!-- stage -->
+    <div class="st-bottom" id="st-log" hidden>
+      <section class="st-card">
+        <div class="st-section"><i data-icon="shield"></i><h2>Report checks</h2><span id="st-tally" class="st-note"></span></div>
+        <div id="st-gates"></div>
+      </section>
+      <section class="st-card">
+        <div class="st-section"><i data-icon="flag"></i><h2>Needs your review</h2><span id="st-total" class="st-count"></span></div>
+        <div id="st-review"></div>
+      </section>
+    </div>
+    <p class="st-foot" id="st-foot" hidden>Recorded handoffs · Replay timing is illustrative · Suggested tests are not execution results.</p>
+  </div>
+  <div id="st-report" class="st-wrap" hidden></div>
+</div>

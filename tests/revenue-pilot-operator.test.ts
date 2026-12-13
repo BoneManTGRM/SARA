@@ -197,7 +197,10 @@ async function runUntilSettled(operator: RevenuePilotOperator): Promise<RevenueP
 }
 
 describe("bounded persistent Luna revenue operator", () => {
-  it("fulfills the bounded core snapshot and blocks unpriced remote delegation without losing the paid obligation", async () => {
+  it("fulfills the bounded core snapshot and blocks unpriced remote delegation without losing the paid obligation", async t => {
+    // Eligibility reads the wall clock on each step, including after restart.
+    // Keep it in the same synthetic mandate window as the two fake operators.
+    t.mock.timers.enable({ apis: ["Date"], now: Date.parse("2026-09-03T12:01:00.000Z") });
     const directory = await stateDirectory();
     const kernel = await SaraKernel.boot({ stateDirectory: directory, ownerTokenSha256: OWNER_DIGEST });
     const owner = kernel.authenticateOwnerToken(OWNER_TOKEN);
@@ -375,8 +378,8 @@ describe("bounded persistent Luna revenue operator", () => {
       const candidate=await reboot.invokeCapability(reboot.authenticateOwnerToken(OWNER_TOKEN),candidateRequest);assert.equal((candidate.output as any).status,'CANDIDATE_READY');assert.equal((candidate.output as any).persisted,true);assert.equal((candidate.output as any).executionAuthorized,false);
       assert.equal((await reboot.invokeCapability(reboot.authenticateOwnerToken(OWNER_TOKEN),candidateRequest)).resultDigest,candidate.resultDigest);
       const retained=(await ProceduralKnowledgeStore.inspectExisting(directory))!;assert.equal(retained.playbooks.find(p=>p.id===(candidate.output as any).candidate.id)?.status,'CANDIDATE');
-      const deadline=Date.now()+2000;
-      while((await reboot.getStatus()).revenueDeliveries.find(d=>d.id===delivery!.id)?.lastTransportOutcome!=='COMPLETE'&&Date.now()<deadline)await new Promise(resolve=>setTimeout(resolve,10));
+      const deadline=performance.now()+2000;
+      while((await reboot.getStatus()).revenueDeliveries.find(d=>d.id===delivery!.id)?.lastTransportOutcome!=='COMPLETE'&&performance.now()<deadline)await new Promise(resolve=>setTimeout(resolve,10));
       const finished=(await reboot.getStatus()).revenueDeliveries.find(d=>d.id===delivery!.id)!;
       assert.equal(finished.lastTransportOutcome,'COMPLETE');assert.equal(finished.recipientReceiptVerified,false);
       assert.equal(finished.downloadCount,2);

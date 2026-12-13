@@ -1,0 +1,39 @@
+#st-timeline{display:flex;flex:1;flex-direction:column}
+.st-panel{position:relative}
+#st-inspector{position:absolute;inset:0;display:flex;flex-direction:column;background:linear-gradient(150deg,color-mix(in srgb,var(--accent) 10%,var(--base)),var(--base) 40%)}
+.st-i-head,.st-i-controls,.st-i-item{display:flex;align-items:center;gap:12px}
+.st-i-head{padding:16px 18px;border-bottom:1px solid var(--edge)}
+.st-i-head canvas{width:48px;image-rendering:pixelated}
+#studio .st-i-head h2{font-size:20px;color:var(--accent)}
+.st-i-head small{font-size:13px;color:#b6c2da}
+#studio #st-close,#studio .st-i-controls button{height:38px;min-width:38px;background:#ffffff08;border-radius:9px;border:1px solid #ffffff1a;color:#e2e9fa}
+#studio #st-close{margin-left:auto}
+#studio #st-close:hover,#studio .st-i-controls button:hover{background:#ffffff14;color:var(--accent)}
+.st-i-content{flex:1;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#526381 transparent}
+.st-i-lead{padding:16px 18px 13px}
+.st-i-lead strong{font-size:16px;font-weight:620;letter-spacing:-.02em}
+#studio .st-i-lead p{margin-top:5px;font-size:13px;line-height:1.5;color:#b4c1d9}
+.st-i-list{padding:0 10px 6px}
+.st-i-item,#studio .st-evidence-file{padding:11px 8px;gap:10px;justify-content:space-between;font-size:13px;color:#bac8df;border-top:1px solid #ffffff11}
+.st-i-item b{color:var(--accent);font:600 12px var(--mono)}
+#studio .st-evidence-file{width:100%;text-align:left;border-radius:0;overflow-wrap:anywhere}
+#studio .st-evidence-file:hover{background:#ffffff09}
+.st-evidence-file span{flex:1;display:grid;gap:3px}
+.st-evidence-file i:first-child{color:var(--accent)}
+#studio .st-evidence-file i svg{width:15px}
+.st-evidence-file code,.st-i-seal code{color:#e6eeff;font:12px/1.4 var(--mono)}
+.st-evidence-file small,.st-i-seal small{color:#9aadc6;font-size:11px}
+.st-i-seal{padding:8px;border:1px solid var(--edge);border-radius:8px;background:#080e1b;display:grid;gap:6px;overflow-wrap:anywhere}
+.st-i-controls{border-top:1px solid var(--edge);padding:10px 16px;justify-content:space-between}
+#studio .st-i-controls .st-i-all{flex:1;color:#c6d2e8;font:12px var(--mono);background:none;border:0}
+#studio .st-i-controls .st-i-all:hover{color:var(--accent);text-decoration:underline}
+#studio .st-person.inspected{box-shadow:0 0 0 1px var(--accent) inset}
+@media(max-width:920px){
+ #st-inspector{position:static;height:clamp(315px,48dvh,450px)}
+ .st-i-head{padding:11px 14px}
+ .st-i-head canvas{width:40px}
+ #studio .st-i-head h2{font-size:17px}
+ .st-i-lead{padding:12px 14px}
+ .st-i-controls{padding:7px 12px}
+ .st-i-list{padding:0 6px}
+}

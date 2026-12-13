@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CR-1 local SARA comparison",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["objective", "base", "head"],
+  "properties": {
+    "objective": { "const": "change-review" },
+    "base": { "$ref": "#/$defs/commit" },
+    "head": { "$ref": "#/$defs/commit" }
+  },
+  "$defs": {
+    "commit": { "type": "string", "pattern": "^[0-9a-f]{40}$", "maxLength": 40 }
+  },
+  "description": "The runner also requires distinct local commits with base an ancestor of head."
+}

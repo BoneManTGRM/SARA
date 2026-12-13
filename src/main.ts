@@ -26,7 +26,7 @@ import { activateApprovedAutonomousPaidMandate } from "./autonomous-paid-mandate
 import { parseReparodynamicCodingMode } from "./reparodynamic-candidate-generator.ts";
 
 export const productPolicy = startupPolicy(process.env);
-const stateDirectory = resolve(process.env.SARA_STATE_DIRECTORY ?? ".sara-state");
+export const stateDirectory = resolve(process.env.SARA_STATE_DIRECTORY ?? ".sara-state");
 const host = process.env.SARA_HOST ?? "127.0.0.1";
 const port = Number(process.env.PORT ?? 3000);
 const ownerTokenSha256 = process.env.SARA_OWNER_TOKEN_SHA256;

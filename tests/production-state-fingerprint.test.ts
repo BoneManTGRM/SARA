@@ -5,7 +5,7 @@ import { join } from "node:path";
 import { test } from "node:test";
 import { canonicalJson, sha256 } from "../src/canonical.ts";
 import { compileLearningCampaign } from "../src/learning-campaign.ts";
-import { readProductionStateFingerprint } from "../src/production-state-fingerprint.ts";
+import { readBootedStateFingerprint, readProductionStateFingerprint } from "../src/production-state-fingerprint.ts";
 import { EventStoreIntegrityError, type StoredEvent } from "../src/store.ts";
 
 const actor = { id: "sara", kind: "sara" as const, authenticated: true };
@@ -134,4 +134,28 @@ test("production fingerprint represents an uninitialized state directory without
   } finally {
     await rm(directory, { recursive: true, force: true });
   }
+});
+
+test("startup requires an intact, nonempty log matching the running Constitution", async t => {
+  const directory = await mkdtemp(join(tmpdir(), "sara-boot-evidence-"));
+  t.after(() => rm(directory, { recursive: true, force: true }));
+  const identity = { version: 1, digest: "b".repeat(64) };
+  const read = () => readBootedStateFingerprint(directory, identity);
+  await assert.rejects(read, EventStoreIntegrityError);
+  await writeFile(join(directory, "events.ndjson"), "");
+  await assert.rejects(read, EventStoreIntegrityError);
+  const events: StoredEvent[] = [];
+  appendEvent(events, "system_booted", {
+    constitutionVersion: identity.version, constitutionDigest: identity.digest,
+  });
+  await writeEvents(directory, events);
+  const state = await read();
+  assert.equal(state.audit.headHash, events[0]!.hash);
+  assert.deepEqual(state.constitution, identity);
+  for (const wrong of [{ ...identity, version: 2 }, { ...identity, digest: "c".repeat(64) }]) {
+    await assert.rejects(readBootedStateFingerprint(directory, wrong), EventStoreIntegrityError);
+  }
+  events[0]!.hash = "0".repeat(64);
+  await writeEvents(directory, events);
+  await assert.rejects(read, EventStoreIntegrityError);
 });

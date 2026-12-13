@@ -1,0 +1,231 @@
+{
+  "taskId": "1634d1810bfe9e729892087c3d0e37921f11eff122b61a0586f79e32c20fc0f6",
+  "inputVersion": "c1053dba772658a2de3bcc5eafc9140182086433cca856e3681ba972cd2a1e4b",
+  "status": "PASS",
+  "checks": [
+    {
+      "id": "binding",
+      "status": "PASS",
+      "reason": "Pinned request and tool version matched",
+      "evidence": "expected sha256 ef9d42e6403f710699d89576f52319de909ef535d9c50c9ec7d0aa6f4fe9c337"
+    },
+    {
+      "id": "inventory",
+      "status": "PASS",
+      "reason": "Git tree delta matched",
+      "evidence": "expected sha256 48bd24f7cdf7f00bc51c15404533ed25f9d61983d4055655c4a0eff97912d295"
+    },
+    {
+      "id": "plan",
+      "status": "PASS",
+      "reason": "Review areas, target tests and unmatched files matched",
+      "evidence": "expected sha256 5914dce45639028bc33b7b51db44377b3d5366deb9f2d28fa796472e48539385"
+    },
+    {
+      "id": "delivery",
+      "status": "PASS",
+      "reason": "Exact review-only report matched",
+      "evidence": "expected sha256 0e03e05cb1c91d2c53f96fbf76b7f62a74bca60446e9f9bd335744bf8936356b"
+    }
+  ],
+  "metrics": {
+    "reused": false,
+    "collected": 2,
+    "repairs": [],
+    "elapsedMs": 67,
+    "maxRssKiB": 60640,
+    "externalActions": 0,
+    "firstPass": true
+  },
+  "report": {
+    "input": {
+      "objective": "change-review",
+      "base": "5b6180a4351405b17213afc708fedb8583c05c12",
+      "head": "dcfb6ac3df4bc02ffeaf8c1ef566c619e1e0d630"
+    },
+    "inputVersion": "c1053dba772658a2de3bcc5eafc9140182086433cca856e3681ba972cd2a1e4b",
+    "files": [
+      {
+        "path": "docs/work-cards/project-report-workflow.md",
+        "status": "A",
+        "area": "Documentation and claims",
+        "tests": []
+      },
+      {
+        "path": "scripts/qualify-owner-conversation-ui.ts",
+        "status": "M",
+        "area": "Tooling and execution boundaries",
+        "tests": []
+      },
+      {
+        "path": "src/kernel.ts",
+        "status": "M",
+        "area": "Kernel authority and durable writes",
+        "tests": [
+          "tests/policy.test.ts",
+          "tests/recovery-kernel.test.ts"
+        ]
+      },
+      {
+        "path": "src/project-report.ts",
+        "status": "A",
+        "area": "Report identity and unverified claims",
+        "tests": [
+          "tests/project-report.test.ts"
+        ]
+      },
+      {
+        "path": "src/second-brain-ui.ts",
+        "status": "M",
+        "area": "Late replies and project switching",
+        "tests": [
+          "tests/second-brain-ui-race.test.ts"
+        ]
+      },
+      {
+        "path": "src/second-brain.ts",
+        "status": "M",
+        "area": "Project scope and evidence history",
+        "tests": [
+          "tests/second-brain-answers.test.ts",
+          "tests/second-brain-evaluation.test.ts",
+          "tests/second-brain.test.ts"
+        ]
+      },
+      {
+        "path": "src/server.ts",
+        "status": "M",
+        "area": "Request validation and owner access",
+        "tests": [
+          "tests/http.test.ts",
+          "tests/second-brain-http.test.ts"
+        ]
+      },
+      {
+        "path": "tests/project-report.test.ts",
+        "status": "A",
+        "area": "Regression expectations",
+        "tests": [
+          "tests/project-report.test.ts"
+        ]
+      },
+      {
+        "path": "tests/second-brain-ui-race.test.ts",
+        "status": "M",
+        "area": "Regression expectations",
+        "tests": [
+          "tests/second-brain-ui-race.test.ts"
+        ]
+      }
+    ],
+    "manualReview": [
+      "docs/work-cards/project-report-workflow.md",
+      "scripts/qualify-owner-conversation-ui.ts"
+    ],
+    "disposition": "OWNER_REVIEW_ONLY"
+  },
+  "digest": "0e03e05cb1c91d2c53f96fbf76b7f62a74bca60446e9f9bd335744bf8936356b",
+  "replay": {
+    "reused": true,
+    "collected": 0,
+    "repairs": [],
+    "elapsedMs": 77,
+    "maxRssKiB": 60128,
+    "externalActions": 0,
+    "firstPass": true
+  },
+  "comparison": {
+    "columns": [
+      "headPrefix",
+      "pair",
+      "coldInternalMs",
+      "replayInternalMs",
+      "coldWallMs",
+      "replayWallMs"
+    ],
+    "observations": [
+      [
+        "dcfb6ac",
+        1,
+        73,
+        59,
+        276,
+        257
+      ],
+      [
+        "dcfb6ac",
+        2,
+        77,
+        44,
+        319,
+        203
+      ],
+      [
+        "dcfb6ac",
+        3,
+        104,
+        69,
+        258,
+        343
+      ],
+      [
+        "dcfb6ac",
+        4,
+        75,
+        100,
+        220,
+        253
+      ],
+      [
+        "dcfb6ac",
+        5,
+        67,
+        42,
+        228,
+        209
+      ],
+      [
+        "5b6180a",
+        1,
+        63,
+        53,
+        224,
+        202
+      ],
+      [
+        "5b6180a",
+        2,
+        80,
+        59,
+        225,
+        287
+      ],
+      [
+        "5b6180a",
+        3,
+        75,
+        46,
+        273,
+        190
+      ],
+      [
+        "5b6180a",
+        4,
+        63,
+        43,
+        203,
+        278
+      ],
+      [
+        "5b6180a",
+        5,
+        59,
+        44,
+        201,
+        213
+      ]
+    ],
+    "maxParentRssKiB": 60640,
+    "allFirstPass": true
+  }
+}

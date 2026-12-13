@@ -1,0 +1,25 @@
+* {box-sizing:border-box}
+body {margin:0; padding-bottom:env(safe-area-inset-bottom)}
+#studio .st-bar {justify-content:space-between;gap:12px}
+#studio .return-home {display:inline-flex;align-items:center;gap:8px;font-size:14px;color:#b7c2d8;min-height:44px}
+#studio .return-home:hover {color:var(--mint)}
+#studio #st-replay-fallback {max-width:42rem;margin-block:3rem}
+#studio #st-replay-fallback p {margin-top:1rem;line-height:1.6}
+#studio #st-replay-fallback p:last-child {color:#b7c2d8}
+#studio .st-intro {align-items:center}
+#studio #st-revision {font:inherit;color:#b1bcd0}
+#studio .st-i-lead p {font-size:15px}
+#studio .st-i-item b {text-align:right}
+#studio #st-stamp {display:flex;align-items:center;gap:10px;color:var(--mint);font-size:12px}
+@media(max-width:680px){
+  #studio .st-bar {padding:4px 0}
+  #studio .return-home {font-size:13px}
+  #studio .st-intro {position:relative}
+  #studio #st-revision {font-size:13px}
+  #studio #tour {position:absolute;top:10px;right:0;min-height:40px;background:transparent;color:var(--mint);padding:0 1px}
+  #studio .st-i-lead p {font-size:14px}
+}
+@media(max-width:385px){
+  #studio #tour i {display:none}
+  #studio #st-revision {font-size:12px}
+}

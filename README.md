@@ -4,6 +4,32 @@
 
 The owner-controlled system that doesn’t start over.
 
+## Agent Studio and site checks
+
+[Open the SARA replay](https://saraseed.app/sara). Tap the SARA sign to
+enter the workshop, or select an agent to inspect its role. The public
+page plays back a verified review. It cannot start a job or show a private
+report. See the [release record](docs/work-cards/sara-release.md).
+
+Use a full SARA checkout on Linux with Node 24 and `flock`. From the repository root, run
+`scripts/studio.sh check` to verify the pinned change review, build the display-only replay
+and exercise it in Chromium. The browser checks use Python Playwright and
+`/usr/bin/chromium`. To build just the offline file, run `scripts/studio.sh build`
+and open `.cache/site-replay/sara.html`. Neither command needs a model API key.
+
+Run `scripts/studio.sh live` after the local checks to compare the public release
+with that exact file and check the existing Silver Screen links and assets. A
+missing route, broken link or different release exits nonzero. This check makes
+anonymous HTTPS reads and cannot deploy. The live domain uses a separate
+ChatGPT Sites project. A GitHub update alone does not publish it.
+
+With the locked development dependencies available, `scripts/studio.sh owner` starts the
+authenticated local review on loopback for 20 minutes. See the
+[owner instructions](docs/work-cards/biosphere.md#how-to-enter-sara) and the
+[latest checks and rollback](docs/work-cards/sara-release.md).
+
+## Kernel and capabilities
+
 SARA now has a deliberately small self-development bootstrap around the original TGRM engine. It is not the full SEED World roadmap. It is only the machinery required to remember, create bounded work, quarantine candidate changes, verify them, and keep production and money under owner control.
 
 The complete revenue-gated design is preserved in [the definitive master plan](docs/SARA_SEED_MASTER_PLAN.md).

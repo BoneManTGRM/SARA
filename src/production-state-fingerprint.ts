@@ -196,6 +196,19 @@ function emptyFingerprint(): ProductionStateFingerprint {
   return Object.freeze({ ...unsigned, fingerprintDigest: sha256(canonicalJson(unsigned)) });
 }
 
+/** An empty directory is meaningful for inventory, but cannot attest to a running kernel. */
+export async function readBootedStateFingerprint(
+  stateDirectory: string,
+  expected: { version: number; digest: string },
+): Promise<ProductionStateFingerprint> {
+  const state = await readProductionStateFingerprint(stateDirectory);
+  if (!state.audit.eventCount || !state.audit.headHash ||
+      state.constitution.version !== expected.version || state.constitution.digest !== expected.digest) {
+    throw new EventStoreIntegrityError("State does not match the running kernel's Constitution.");
+  }
+  return state;
+}
+
 export async function readProductionStateFingerprint(stateDirectory: string): Promise<ProductionStateFingerprint> {
   const events = await readVerifiedEventSnapshot(join(stateDirectory, "events.ndjson"));
   if (!events || events.length === 0) return emptyFingerprint();

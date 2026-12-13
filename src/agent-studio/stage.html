@@ -1,0 +1,40 @@
+    <div class="st-grid">
+      <div class="st-stage" id="st-stage" data-view="network">
+        <div class="st-switch" role="group" aria-label="Studio view">
+          <button id="st-network" aria-pressed="true"><i data-icon="network"></i>Network</button>
+          <button id="st-deck" aria-pressed="false"><i data-icon="deck"></i>Deck</button>
+          <span id="st-deck-error" role="status" hidden>Deck unavailable</span>
+        </div>
+        <div class="st-art">
+          <img src="/agent-studio/deck.png" alt="Pixel art orbital workshop with a holographic seedling, looking out over a violet planet">
+          <canvas id="st-canvas" width="1586" height="992" aria-label="Animated crew on the station floor. Choose any agent from the crew list to follow their part of the review."></canvas>
+          <canvas id="st-map" aria-label="SARA, a floating headquarters with a flowering tree under glass. Colored paths show the selected agents’ work."></canvas>
+          <button id="st-sara" title="Enter SARA · Open Deck" aria-label="Enter SARA and open Deck">SARA</button>
+          <div id="st-labels"></div>
+        </div>
+        <button id="st-wide" title="Expand room" aria-label="Expand room"><i data-icon="expand"></i></button>
+        <button id="st-action" hidden title="Inspect this handoff"><i data-icon="levels"></i><span></span><i data-icon="next"></i></button>
+        <div class="st-transport" id="st-transport" hidden>
+          <button id="st-prev" title="Previous step" aria-label="Previous step"><i data-icon="prevStep"></i></button>
+          <button id="st-play" title="Pause" aria-label="Pause"><i data-icon="pause"></i></button>
+          <button id="st-next" title="Next step" aria-label="Next step"><i data-icon="nextStep"></i></button>
+          <span id="st-now">0:00</span>
+          <div class="st-track">
+            <div id="st-chapters" aria-hidden="true"></div>
+            <input id="st-time" type="range" step="0.1" aria-label="Replay position" min="0" max="360" value="0">
+          </div>
+          <span id="st-duration">0:36</span>
+          <button id="st-speed" title="Playback speed" aria-label="Playback speed">1×</button>
+          <button id="st-loop" title="Loop playback" aria-label="Loop playback" aria-pressed="true"><i data-icon="loop"></i></button>
+        </div>
+      </div>
+      <aside class="st-panel" aria-label="Activity">
+        <div id="st-timeline">
+          <div class="st-section"><i data-icon="pulse"></i><h2>Handoffs</h2><span id="st-index" class="st-note"></span></div>
+          <div id="st-events"></div>
+          <div class="st-end" id="st-stamp"></div>
+        </div>
+        <section id="st-inspector" aria-label="Agent evidence" hidden></section>
+      </aside>
+    </div>
+    <div id="st-agents" aria-label="Agent crew"></div>

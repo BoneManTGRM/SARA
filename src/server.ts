@@ -2,6 +2,8 @@ import type {JevProvider} from './jev-contract.ts';
 import { createJevSecondBrain } from "./jev-second-brain.ts";
 const secondBrainProviders = new WeakMap<SaraKernel,ReturnType<typeof createJevSecondBrain>>();
 import { secondBrainWorkspace } from "./second-brain-ui.ts";
+import { studioDashboard, studioAsset } from "./agent-studio.ts";
+import { changeReviewResponse, type ChangeReviewView } from "./change-review-view.ts";
 import { compileLearningCampaign, type LearningCampaignInput } from "./learning-campaign.ts";
 import { maintenanceRequestDigest, type MaintenanceRequest } from "./website-maintenance.ts";
 import { handleTelegramNicoProductionRequest } from "./telegram-nico-production.ts";
@@ -52,6 +54,8 @@ export type SaraRuntimeStatus = {
 
 export type ServerOptions = {
   productMode?: "second_brain" | "legacy";
+  /** Optional host-provided, verified local snapshot. No task execution over HTTP. */
+  changeReview?: ChangeReviewView;
   jevProvider?: JevProvider;
   jevApiKey?: string;
   jevDisabled?: boolean;
@@ -448,6 +452,11 @@ async function handlePublicRequest(
   options: ServerOptions,
 ): Promise<boolean> {
   if (request.method === "GET" && url.pathname === "/") {
+    let html = secondBrainWorkspace(DASHBOARD_HTML);
+    if (options.changeReview) {
+      try { html = studioDashboard(html); }
+      catch { /* Keep the original workspace usable when local assets are missing. */ }
+    }
     response.writeHead(200, {
       "content-type": "text/html; charset=utf-8",
       "content-security-policy": "default-src 'self'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'",
@@ -455,7 +464,14 @@ async function handlePublicRequest(
       "x-frame-options": "DENY",
       "referrer-policy": "no-referrer",
     });
-    response.end(secondBrainWorkspace(DASHBOARD_HTML));
+    response.end(html);
+    return true;
+  }
+  if (request.method === "GET" && url.pathname === "/agent-studio/deck.png" && options.changeReview) {
+    let image: Buffer;
+    try { image = studioAsset(); }
+    catch { json(response, 404, { error: "Studio artwork unavailable." }); return true; }
+    binary(response, "image/png", image);
     return true;
   }
   if (request.method === "GET" && url.pathname === "/health") {
@@ -1195,6 +1211,12 @@ async function handleAuthenticatedRequest(
   options: ServerOptions,
 ): Promise<void> {
   if (url.pathname.startsWith("/api/second-brain/")) {
+    if (url.pathname === "/api/second-brain/change-review") {
+      const result = changeReviewResponse(request.method, url, options.changeReview);
+      if (result.status === 405) response.setHeader("allow", "GET");
+      json(response, result.status, result.body);
+      return;
+    }
     try {
       let provider=secondBrainProviders.get(kernel);
       if(!provider){provider=createJevSecondBrain({provider:options.jevProvider,enabled:options.jevDisabled!==true,apiKey:options.jevApiKey,budget:kernel.jevBudget(owner,options.jevProvider)});secondBrainProviders.set(kernel,provider);}
